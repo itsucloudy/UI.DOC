@@ -1,49 +1,42 @@
 # UI.DOC
 
-UI.DOC is a static HTML5 and CSS3 school project built in GitHub Codespaces. The site documents its own code: how the locked home screen works, how the files and stylesheet are organized, and how the work was split between manual coding and AI help.
-
-## What the Site Does
-
-The project runs on four HTML pages and one shared stylesheet (`styles.css`), with zero JavaScript, frameworks, or external libraries.
-
-- **Home (`index.html`):** Locks the landing screen to `100dvh` with Flexbox and `overflow-y: hidden` on desktop. It pairs an intro column and two action buttons with a full-card anchor link (`.hero-card`) that opens the mechanics page.
-- **Mechanics (`pages/mechanics.html`):** Explains how the two body modes (`.stationary-viewport` vs. `.subpage`), shared header bar, `aria-current="page"` active state, clickable hero card, CSS Grid, pure-CSS split bar, relative folder paths, and `@media (max-width: 768px)` mobile reflow work in the browser.
-- **Structure (`pages/structure.html`):** Maps the file hierarchy, shared semantic landmarks (`header`, `main`, `footer`), container width limits (`1200px` on home vs. `740px` on subpages), the top-to-bottom order of `styles.css`, all 11 `:root` color tokens, and the system font stacks.
-- **Legals (`pages/legals.html`):** Shows the 65% / 35% authorship breakdown with a pure-CSS progress bar and documents the static, zero-dependency scope of the project.
+UI.DOC is a static HTML5 and CSS3 school project I built in GitHub Codespaces. There is no JavaScript, no CSS framework, and no external font library in this repo. Instead, the site uses plain HTML and one shared stylesheet (`styles.css`) to document how its own layout and code work.
 
 ## Project Structure
 
 ```text
 project-root/
-├── index.html              # Locked 100dvh landing page
-├── styles.css              # Shared stylesheet (tokens, layout, components, mobile rules)
-├── README.md               # Project overview and build process
+├── index.html
+├── styles.css
+├── README.md
 └── pages/
-    ├── mechanics.html      # Breakdown of layout modes, links, and CSS behavior
-    ├── structure.html      # File map, CSS cascade order, colors, and fonts
-    └── legals.html         # 65/35 authorship split and technical scope
+    ├── mechanics.html
+    ├── structure.html
+    └── legals.html
 ```
+
+## Pages and Stylesheet
+
+- `index.html` is the landing screen. On desktop, it locks to `100dvh` with Flexbox and hides vertical scrolling, pairing the intro text and two action buttons with a clickable `.hero-card` wrapped in a single `<a>` tag.
+- `pages/mechanics.html` walks through how the CSS behaves in practice: switching between the locked `.stationary-viewport` home page and scrollable `.subpage` views, spacing the top nav with Flexbox, styling the active `aria-current="page"` link, building the 2-column CSS Grid and the pure-CSS 65/35 bar, handling relative paths between the root and `pages/`, and stacking the layout under `768px`.
+- `pages/structure.html` maps out the directory layout, the shared `header` / `main` / `footer` landmarks, the `1200px` vs. `740px` container limits, the top-to-bottom rule order inside `styles.css`, all 11 `:root` color tokens, and the system font stacks.
+- `pages/legals.html` breaks down the 65% / 35% authorship split with a CSS-only bar and states the zero-dependency scope of the project.
+- `styles.css` holds every token, reset, layout rule, component style, and mobile override shared across all four pages.
 
 ## How It Was Built
 
+I understand how every file, selector, and layout rule in this project works. If you check the commit history under *Activity*, you can trace how the site came together piece by piece rather than being blindly "vibe coded" in one prompt.
+
 ### My Part (65%)
 
-I started by looking at an early AI layout reference, then built the site myself by eye instead of copying generated code straight into the editor, only checking back when I ran into a bug I could not solve on my own.
-Everything core to the project was built and assembled by hand:
-
-- Planning the four pages and setting up the root and `pages/` folder structure.
-- Writing the main layout and component rules in `styles.css`, including the `100dvh` viewport lock, Flexbox alignment, button and card hover styles, and the `:root` color palette.
-- Testing every page in the browser, fixing broken links and spacing problems, and replacing an earlier test form with the authorship and legals page.
+I looked at an early AI layout reference to get a direction, then rebuilt the site myself by eye instead of copying generated code straight into the editor. I only looked back when I hit a bug I could not figure out alone. I planned the four pages, set up the `pages/` folder, and wrote the core rules in `styles.css` (the `100dvh` home lock, Flexbox layout, button and card hover states, and `:root` colors). I also tested the site in the browser, fixed broken links and spacing issues, and replaced an earlier test form with `legals.html`.
 
 ### AI's Part (35%)
 
-AI acted as a reference and editing helper rather than rewriting the codebase from scratch:
-
-- Generating the initial visual layout reference at the start of the project.
-- Helping speed up repetitive HTML markup, file naming, and early text drafts across the four pages.
-- Catching relative path mistakes between the root folder and `pages/` and helping write the `.split-bar` percentage bar markup.
-- Polishing and organizing the finished project: tightening the page copy so it matched the actual CSS rules, aligning the documentation across all files, and making small targeted fixes in `styles.css` (active-link styling for `aria-current="page"`, block display on `.back-link`, inline code styling inside `.page-lead`, and mobile padding/footer stacking).
+AI helped with the early visual reference, repetitive HTML boilerplate, file naming, and first drafts of the page text. It also helped catch a few relative path mistakes between the root folder and `pages/` and put together the `.split-bar` markup. At the end, I used AI to polish and organize the finished repo without rewriting the core code: matching the written explanations to the actual CSS, cleaning up the wording and this README, and adding small stylesheet fixes (`aria-current="page"` highlighting, block display on `.back-link`, inline code styling in `.page-lead`, and mobile hero padding and footer stacking).
 
 ## Running Locally
 
-Because the site uses only static HTML and CSS, no build step or server is required. Open `index.html` directly in any browser (or preview it with a static server in GitHub Codespaces).
+Since everything is plain HTML and CSS, you do not need a build tool or backend to run it. Clone or download the folder and open `index.html` directly in your browser.
+
+You can also view the published site right from GitHub by opening the repository **Settings**, going to *Pages*, and clicking *View Site*.
