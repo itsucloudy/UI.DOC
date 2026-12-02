@@ -2,6 +2,8 @@
 
 UI.DOC is a static HTML5 and CSS3 school project I built in GitHub Codespaces. There is no JavaScript, no CSS framework, and no external font library in this repo. Instead, the site uses plain HTML and one shared stylesheet (`styles.css`) to document how its own layout and code work.
 
+Since the Google Form does not support putting links, here is the GitHub repository: https://github.com/itsucloudy/UI.DOC
+
 ## Project Structure
 
 ```text
@@ -35,8 +37,10 @@ I looked at an early AI layout reference to get a direction, then rebuilt the si
 
 AI helped with the early visual reference, repetitive HTML boilerplate, file naming, and first drafts of the page text. It also helped catch a few relative path mistakes between the root folder and `pages/` and put together the `.split-bar` markup. At the end, I used AI to polish and organize the finished repo without rewriting the core code: matching the written explanations to the actual CSS, cleaning up the wording and this README, and adding small stylesheet fixes (`aria-current="page"` highlighting, block display on `.back-link`, inline code styling in `.page-lead`, and mobile hero padding and footer stacking).
 
-## Running Locally
+## Viewing and Running Locally
 
-Since everything is plain HTML and CSS, you do not need a build tool or backend to run it. Clone or download the folder and open `index.html` directly in your browser.
+To view the live site right away, open: https://itsucloudy.github.io/UI.DOC/
 
-You can also view the published site right from GitHub by opening the repository **Settings**, going to *Pages*, and clicking *View Site*.
+You can also reach the published site from GitHub by opening the repository **Settings**, going to *Pages*, and clicking *View Site*.
+
+To run it locally, clone or download the folder and open `index.html` directly in your browser. Since everything is plain HTML and CSS, no build tool or backend is needed.
